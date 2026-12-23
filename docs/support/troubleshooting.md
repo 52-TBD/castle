@@ -57,4 +57,4 @@ That is intended: leaving Castle without pressing **Stop** leaves the TV playing
 
 ## Still stuck
 
-[Report it on GitHub](https://github.com/aidenlive/Castle/issues) with your phone model and OS version, the TV model, what the TV is (Roku, Chromecast, Apple TV, other), and the exact message Castle showed.
+[Report it on GitHub](https://github.com/stationapps/castle/issues) with your phone model and OS version, the TV model, what the TV is (Roku, Chromecast, Apple TV, other), and the exact message Castle showed.

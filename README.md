@@ -22,7 +22,7 @@ Then open [`public/index.html`](public/index.html), or read [local development](
 castle/
 ├── README.md · AGENTS.md · ROADMAP.md · CHANGELOG.md · LICENSE · SECURITY.md · CONTRIBUTORS.md
 ├── station.json          the manifest
-├── index.html            "Get Castle" resource page (generated)
+├── index.html            redirects to public/index.html (generated)
 ├── .station/             STATUS.md and job records
 ├── .github/              CI per platform, issue and PR templates
 ├── apps/
@@ -42,7 +42,7 @@ castle/
 
 ## Links
 
-[Specification](docs/product/spec.md) · [Architecture](docs/architecture.md) · [CRP v1](docs/protocol/crp-v1.md) · [Design kit](public/design/index.html) · [System graph](public/system/index.html) · [Decisions](docs/decisions/) · [Hardware testing](docs/guides/hardware-testing.md) · [Status](.station/STATUS.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [llm.txt](public/llm.txt)
+[Specification](docs/product/spec.md) · [Architecture](docs/architecture.md) · [CRP v1](docs/protocol/crp-v1.md) · [Design kit](public/design/index.html) · [System graph](public/system/index.html) · [Decisions](docs/decisions/) · [Hardware testing](docs/guides/hardware-testing.md) · [Status](.station/STATUS.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [llms.txt](public/llms.txt)
 
 ## Sponsor
 

@@ -73,7 +73,7 @@ node bin/castle-sim.mjs conformance --host &lt;receiver-ip&gt;
   <ul class="grid grid-3 plain">
     <li><a class="card list-card" href="${esc(relOut(out, P.design))}"><span class="list-card-title">Design kit</span><span class="list-card-text">Colours in both themes, type roles, space and radius from the shared tokens.</span></a></li>
     <li><a class="card list-card" href="${esc(relOut(out, P.system))}"><span class="list-card-title">System graph</span><span class="list-card-text">Senders, protocols, receivers and packages, and what each uses.</span></a></li>
-    <li><a class="card list-card" href="${esc(relOut(out, P.llm))}"><span class="list-card-title">llm.txt</span><span class="list-card-text">Every page and the CRP endpoints in one plain-text file for tools and agents.</span></a></li>
+    <li><a class="card list-card" href="${esc(relOut(out, P.llm))}"><span class="list-card-title">llms.txt</span><span class="list-card-text">Every page and the CRP endpoints in one plain-text file for tools and agents.</span></a></li>
     ${guides.map(([s, t]) => `<li><a class="card list-card" href="${esc(relOut(out, docPath(s)))}"><span class="list-card-title">${t}</span><span class="list-card-text">${esc(descOf(s))}</span></a></li>`).join('')}
   </ul>
 </section>`;

@@ -14,15 +14,14 @@ export const site = {
   statusLine: 'In development. No store releases yet.',
   // The copyright year in LICENSE; fixed text, so the build never reads the clock.
   year: (readFileSync(join(root, 'LICENSE'), 'utf8').match(/\b(20\d\d)\b/) || [, '2026'])[1],
-  repo: 'https://github.com/aidenlive/Castle',
-  issues: 'https://github.com/aidenlive/Castle/issues',
-  newIssue: 'https://github.com/aidenlive/Castle/issues/new',
+  repo: 'https://github.com/stationapps/castle',
+  issues: 'https://github.com/stationapps/castle/issues',
+  newIssue: 'https://github.com/stationapps/castle/issues/new',
   licence: 'All rights reserved, licence pending',
 };
 
 // Every page of the site, as repo-relative output paths.
 export const P = {
-  rootIndex: 'index.html',
   home: 'public/index.html',
   download: 'public/download/index.html',
   devices: 'public/devices/index.html',
@@ -35,7 +34,7 @@ export const P = {
   design: 'public/design/index.html',
   system: 'public/system/index.html',
   search: 'public/search/index.html',
-  llm: 'public/llm.txt',
+  llm: 'public/llms.txt',
   schema: 'public/docs/crp-v1.schema.json',
   css: 'public/assets/site.css',
   tokens: 'public/design/tokens.css',

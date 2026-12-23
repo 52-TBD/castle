@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Open a [private security advisory](https://github.com/aidenlive/Castle/security/advisories/new) on GitHub. Do not open a public issue for a vulnerability.
+Open a [private security advisory](https://github.com/stationapps/castle/security/advisories/new) on GitHub. Do not open a public issue for a vulnerability.
 
 Include the affected component (Android app, iOS app, Roku channel, CRP, website), the version, steps to reproduce, and the impact you see. Expect an acknowledgement within 3 working days.
 

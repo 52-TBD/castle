@@ -32,4 +32,4 @@ Changes are recorded in the [changelog](../../CHANGELOG.md). Using a later versi
 
 ## Contact
 
-Questions about these terms: [GitHub issues](https://github.com/aidenlive/Castle/issues).
+Questions about these terms: [GitHub issues](https://github.com/stationapps/castle/issues).
