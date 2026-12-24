@@ -62,6 +62,7 @@ Network: local only. No account, no analytics, no backend.
 - docs/decisions/0012-color-system.html: 0012. Colour follows the Color Standard, with a primary each person can choose. The first tokens took Neue's colour roles and gave Castle a cobalt primary. The owner wants no dark blue, neutral grounds, a full palette in the Color…
 - docs/decisions/0013-looks.html: 0013. Three looks: Cinema by default, Signal and Gallery as choices. The first app screens were stock Material 3 and SwiftUI lists in Castle's colours. Three directions were designed (docs/design/looks/); the owner wants all…
 - docs/decisions/0014-recent-links-and-favorites.html: 0014. Recent links and favourites, kept on the phone. People cast from the same sites again and again: a news channel, a festival page, a podcast. Today every link has to be pasted or shared again.
+- docs/decisions/0015-mit-licence.html: 0015. License Castle under MIT. The source has been public with all rights reserved, so nobody could legally use or change it. LICENSE promised that the owner's choice would be recorded here.
 
 ### Project
 - docs/index.html: Castle documentation. Castle is universal casting: an Android or iOS app that finds the TVs on your network and plays photos, videos and streams on them, whether they are Roku…
@@ -72,7 +73,7 @@ Network: local only. No account, no analytics, no backend.
 - docs/agents.html: AGENTS.md. For an AI agent working in this repository: what to read, what to run, and what never to do.
 - docs/support/privacy.html: Privacy. Castle collects nothing. There is no Castle account, no analytics, no advertising and no Castle server, so there is nowhere for your data to go. This page says…
 - docs/support/terms.html: Terms of use. These terms cover the Castle apps for Android, iPhone and iPad, the Castle channel for Roku, the Castle Receiver Protocol documents, and this website.
-- docs/licence.html: Licence. Copyright (c) 2026 the Castle authors. All rights reserved.
+- docs/licence.html: Licence. MIT License
 
 ## Castle Receiver Protocol v1 endpoints
 
