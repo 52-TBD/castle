@@ -8,7 +8,7 @@ Castle is universal casting: an Android or iOS app that finds the TVs on your ne
 |---|---|
 | Know what Castle does and does not do | [Product specification](product/spec.md) |
 | Understand how it is built | [Architecture](architecture.md) |
-| Implement a sender or a receiver | [CRP v1](protocol/crp-v1.md) and [`packages/contracts`](../packages/contracts/) |
+| Implement a sender or a receiver | [CRP v1](protocol/crp-v1.md), [`packages/contracts`](../packages/contracts/) and [`api/openapi.yaml`](../api/openapi.yaml) |
 | Know why a decision was made | [Decisions](decisions/) |
 | See what was researched | [Protocols](research/protocols.md), [competitors](research/competitive.md), [feasibility and risks](research/feasibility.md) |
 | Build and run it | [Local development](guides/local-development.md), then [Android](guides/android.md), [iOS](guides/ios.md), [Roku](guides/roku.md) |

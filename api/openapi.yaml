@@ -1,0 +1,163 @@
+# The Castle Receiver Protocol over HTTP. The specification is docs/protocol/crp-v1.md and every
+# body is defined once, in packages/contracts/schema/crp-v1.schema.json; this file only maps
+# them to routes. packages/sim/test/openapi.test.mjs fails when the two disagree.
+openapi: 3.1.0
+info:
+  title: Castle Receiver Protocol
+  version: 0.1.0
+  description: >-
+    What a Castle receiver serves on the local network: identity, pairing, playback status and
+    commands. HTTP only; integrity comes from request signing.
+servers:
+  - url: http://{host}:{port}/crp/v1
+    description: A receiver found by discovery or by its address
+    variables:
+      host:
+        default: 127.0.0.1
+      port:
+        default: "47630"
+security:
+  - sender: []
+    timestamp: []
+    signature: []
+paths:
+  /info:
+    get:
+      operationId: getInfo
+      summary: Receiver identity, capabilities and pairing methods
+      security: []
+      responses:
+        "200":
+          description: The receiver
+          headers: { X-CRP-Version: { $ref: "#/components/headers/Version" } }
+          content:
+            application/json:
+              schema: { $ref: "../packages/contracts/schema/crp-v1.schema.json#/$defs/Info" }
+        default: { $ref: "#/components/responses/Error" }
+  /pair/start:
+    post:
+      operationId: startPairing
+      summary: Show a four-digit PIN on the receiver
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "../packages/contracts/schema/crp-v1.schema.json#/$defs/PairStartRequest" }
+      responses:
+        "200":
+          description: The PIN is on screen
+          headers: { X-CRP-Version: { $ref: "#/components/headers/Version" } }
+          content:
+            application/json:
+              schema: { $ref: "../packages/contracts/schema/crp-v1.schema.json#/$defs/PairStartResponse" }
+        "400": { $ref: "#/components/responses/Error" }
+        default: { $ref: "#/components/responses/Error" }
+  /pair/confirm:
+    post:
+      operationId: confirmPairing
+      summary: Exchange the PIN or QR code for a signing secret
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "../packages/contracts/schema/crp-v1.schema.json#/$defs/PairConfirmRequest" }
+      responses:
+        "200":
+          description: Paired
+          headers: { X-CRP-Version: { $ref: "#/components/headers/Version" } }
+          content:
+            application/json:
+              schema: { $ref: "../packages/contracts/schema/crp-v1.schema.json#/$defs/PairConfirmResponse" }
+        "400": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "410": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+        default: { $ref: "#/components/responses/Error" }
+  /pair:
+    delete:
+      operationId: unpair
+      summary: Forget the sender that signs the request
+      responses:
+        "204":
+          description: Forgotten
+          headers: { X-CRP-Version: { $ref: "#/components/headers/Version" } }
+        "401": { $ref: "#/components/responses/Error" }
+        default: { $ref: "#/components/responses/Error" }
+  /status:
+    get:
+      operationId: getStatus
+      summary: Playback status, with optional long polling
+      parameters:
+        - name: since
+          in: query
+          description: Hold the request until the status sequence number passes this value
+          schema: { type: integer, minimum: 0 }
+        - name: waitMs
+          in: query
+          description: The longest time to hold the request
+          schema: { type: integer, minimum: 0, maximum: 25000, default: 0 }
+      responses:
+        "200":
+          description: The current status
+          headers: { X-CRP-Version: { $ref: "#/components/headers/Version" } }
+          content:
+            application/json:
+              schema: { $ref: "../packages/contracts/schema/crp-v1.schema.json#/$defs/Status" }
+        "401": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+        default: { $ref: "#/components/responses/Error" }
+  /commands:
+    post:
+      operationId: sendCommand
+      summary: Load media or control playback, the queue, tracks and volume
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "../packages/contracts/schema/crp-v1.schema.json#/$defs/Command" }
+      responses:
+        "200":
+          description: Applied, with the status that resulted
+          headers: { X-CRP-Version: { $ref: "#/components/headers/Version" } }
+          content:
+            application/json:
+              schema: { $ref: "../packages/contracts/schema/crp-v1.schema.json#/$defs/CommandResult" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "413": { $ref: "#/components/responses/Error" }
+        "415": { $ref: "#/components/responses/Error" }
+        default: { $ref: "#/components/responses/Error" }
+components:
+  headers:
+    Version:
+      description: The protocol version
+      required: true
+      schema: { type: string, const: "1" }
+  responses:
+    Error:
+      description: The request was refused; section 7 of the specification lists every code
+      headers: { X-CRP-Version: { $ref: "#/components/headers/Version" } }
+      content:
+        application/json:
+          schema: { $ref: "../packages/contracts/schema/crp-v1.schema.json#/$defs/ErrorBody" }
+  securitySchemes:
+    sender:
+      type: apiKey
+      in: header
+      name: X-CRP-Sender
+      description: The senderId used at pairing
+    timestamp:
+      type: apiKey
+      in: header
+      name: X-CRP-Timestamp
+      description: Sender time in Unix milliseconds, corrected by the receiver's serverTime
+    signature:
+      type: apiKey
+      in: header
+      name: X-CRP-Signature
+      description: Lowercase hex HMAC-SHA256 of the canonical request, as defined in section 4 of the specification
