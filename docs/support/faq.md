@@ -60,7 +60,7 @@ No. Castle collects nothing and has no server. The [privacy policy](privacy.md) 
 
 ## Is Castle open source?
 
-The source is public at [github.com/stationapps/castle](https://github.com/stationapps/castle). No licence has been chosen yet, so all rights are reserved for now; see the [terms](terms.md).
+Yes. The source is public at [github.com/stationapps/castle](https://github.com/stationapps/castle). It is under the [MIT licence](../../LICENSE), so you may use, change and share it as long as you keep the licence notice; see the [terms](terms.md).
 
 ## How do I report a problem?
 

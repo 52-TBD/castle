@@ -10,7 +10,7 @@ Castle 0.1.0 is unfinished software. It has not been released in any store and m
 
 ## Licence
 
-No licence has been chosen yet. All rights are reserved by the Castle authors, as stated in the [licence file](../../LICENSE). You may read the source on GitHub. Copying, changing or distributing it needs the owner's permission until a licence is published. When a licence is chosen it is recorded as a [decision record](../decisions/) and replaces this section.
+Castle's source code is under the [MIT licence](../../LICENSE): you may use, copy, change and share it, including in paid products, as long as you keep the copyright and licence notice ([ADR 0015](../decisions/0015-mit-licence.md)). The bundled DM Sans and JetBrains Mono fonts keep their own licence, the SIL Open Font License 1.1.
 
 ## What you cast
 

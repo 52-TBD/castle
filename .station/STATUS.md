@@ -49,7 +49,6 @@ Nothing below has been compiled or run. Each is first exercised by CI or by a de
 | Item | Owner | Note |
 |---|---|---|
 | Confirm the name Castle and the identifiers `com.aidenlive.castle` | Owner | [ADR 0001](../docs/decisions/0001-product-name.md) |
-| Choose a licence | Owner | LICENSE reserves all rights until then |
 | Roku: is ECP `launch` from a mobile app allowed? | Release lead | Risk R1; ask Roku partner support before certification |
 | Apple multicast entitlement request | Owner | Request text in [iOS guide](../docs/guides/ios.md); without it iOS has no DLNA |
 | Google Cast developer account; Styled Media Receiver | Owner | v1.1 |

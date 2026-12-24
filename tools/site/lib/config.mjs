@@ -17,7 +17,7 @@ export const site = {
   repo: 'https://github.com/stationapps/castle',
   issues: 'https://github.com/stationapps/castle/issues',
   newIssue: 'https://github.com/stationapps/castle/issues/new',
-  licence: 'All rights reserved, licence pending',
+  licence: 'MIT licence',
 };
 
 // Every page of the site, as repo-relative output paths.
