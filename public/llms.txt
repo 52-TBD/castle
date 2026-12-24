@@ -4,8 +4,8 @@
 
 Version: 0.1.0
 Status: In development. No store releases yet.
-Source: https://github.com/aidenlive/Castle
-Support: https://github.com/aidenlive/Castle/issues
+Source: https://github.com/stationapps/castle
+Support: https://github.com/stationapps/castle/issues
 Network: local only. No account, no analytics, no backend.
 
 ## Pages
@@ -88,7 +88,7 @@ Base: http://<receiver>:47630/crp/v1. Spec: docs/protocol/crp-v1.html. Schema: d
 ## Rules for agents (summary of AGENTS.md)
 
 - Never change CRP behaviour without changing `packages/contracts` first (schema and fixtures), then `docs/protocol/crp-v1.md`, then `packages/sim`. Within v1, changes are additive only.
-- Never edit generated files: `public/design/tokens.css`, `CastleTokens.kt`, `CastleTokens.swift`, `apps/roku/source/generated/tokens.brs`, `public/docs/**`, `public/llm.txt`, `index.html`. Edit the source and regenerate.
+- Never edit generated files: `public/design/tokens.css`, `CastleTokens.kt`, `CastleTokens.swift`, `apps/roku/source/generated/tokens.brs`, `public/docs/**`, `public/llms.txt`, `index.html`. Edit the source and regenerate.
 - Never write a raw colour, size or font in a component; use the tokens.
 - Never add a backend, analytics, accounts or remote config without a decision record (ADR 0003).
 - Never send Roku keypresses over ECP (ADR 0006), implement an Android AirPlay sender (ADR 0004), or circumvent DRM.

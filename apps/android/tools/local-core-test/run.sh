@@ -8,8 +8,9 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ANDROID="$(cd "$HERE/../.." && pwd)"
 REPO="$(cd "$ANDROID/../.." && pwd)"
-KOTLINC="${KOTLINC:-/opt/tools/kotlinc/bin/kotlinc}"
-KLIB="$(dirname "$KOTLINC")/../lib"
+KOTLINC="${KOTLINC:-$(command -v kotlinc || echo /opt/tools/kotlinc/bin/kotlinc)}"
+# Follow symlinks (GitHub's runners link kotlinc into /usr/bin), so lib/ is found beside the real bin/.
+KLIB="$(dirname "$(readlink -f "$KOTLINC")")/../lib"
 OUT="${OUT:-$(mktemp -d)}"
 mkdir -p "$OUT/classes"
 

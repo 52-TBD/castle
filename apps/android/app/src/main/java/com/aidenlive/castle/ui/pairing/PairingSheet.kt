@@ -50,7 +50,9 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -234,8 +236,10 @@ fun PinCells(pin: String, shake: Int, enabled: Boolean, onChange: (String) -> Un
     val progress = stringResource(R.string.pair_pin_progress, pin.length)
     val shape = RoundedCornerShape(if (style.hairlines) style.tileRadius else 18.dp)
     BasicTextField(
-        value = pin,
-        onValueChange = onChange,
+        // The cursor is hidden, so keep it after the last digit: with a plain String it starts
+        // before the digits already there, and the next one typed would go in front of them.
+        value = TextFieldValue(pin, TextRange(pin.length)),
+        onValueChange = { if (it.text != pin) onChange(it.text) },
         enabled = enabled,
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),

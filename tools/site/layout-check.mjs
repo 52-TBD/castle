@@ -30,7 +30,7 @@ function walk(dir) {
   }
   return out;
 }
-const pages = [join(root, 'index.html'), ...walk(join(root, 'public'))];
+const pages = walk(join(root, 'public'));
 
 const VIEWPORTS = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
 const THEMES = ['light', 'dark'];

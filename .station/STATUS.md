@@ -1,6 +1,6 @@
 # Status
 
-Castle 0.1.0 · draft · 2026-12-06
+Castle 0.1.0 · active · 2026-12-06
 
 ## What passes
 

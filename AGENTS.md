@@ -23,7 +23,7 @@ For an AI agent working in this repository: what to read, what to run, and what 
 ## Never
 
 - Never change CRP behaviour without changing `packages/contracts` first (schema and fixtures), then `docs/protocol/crp-v1.md`, then `packages/sim`. Within v1, changes are additive only.
-- Never edit generated files: `public/design/tokens.css`, `CastleTokens.kt`, `CastleTokens.swift`, `apps/roku/source/generated/tokens.brs`, `public/docs/**`, `public/llm.txt`, `index.html`. Edit the source and regenerate.
+- Never edit generated files: `public/design/tokens.css`, `CastleTokens.kt`, `CastleTokens.swift`, `apps/roku/source/generated/tokens.brs`, `public/docs/**`, `public/llms.txt`, `index.html`. Edit the source and regenerate.
 - Never write a raw colour, size or font in a component; use the tokens.
 - Never add a backend, analytics, accounts or remote config without a decision record ([ADR 0003](docs/decisions/0003-local-first-no-backend.md)).
 - Never send Roku keypresses over ECP ([ADR 0006](docs/decisions/0006-roku-ecp-launch-only.md)), implement an Android AirPlay sender ([ADR 0004](docs/decisions/0004-airplay-ios-only.md)), or circumvent DRM.

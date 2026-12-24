@@ -7,6 +7,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -107,7 +109,8 @@ class ScreensUiTest {
     @Test
     fun offlineAndPermissionStatesExplainThemselves() {
         home(HomeUiState(offline = true, lan = com.aidenlive.castle.data.permission.LocalNetworkAccess.State.NEEDS_REQUEST))
-        compose.onNodeWithText(str(R.string.offline_title)).assertIsDisplayed()
+        // Shown twice: as the header's count line and as the panel's title.
+        compose.onAllNodesWithText(str(R.string.offline_title)).onFirst().assertIsDisplayed()
         compose.onNodeWithText(str(R.string.lan_title)).assertExists()
         compose.onNodeWithText(str(R.string.lan_allow)).assertExists()
     }

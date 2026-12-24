@@ -32,7 +32,7 @@ export function footerColumns(docPath) {
         ['Protocol', docPath('docs/protocol/crp-v1.md')],
         ['Design kit', P.design],
         ['System', P.system],
-        ['llm.txt', P.llm],
+        ['llms.txt', P.llm],
         ['Source', site.repo],
       ],
     },

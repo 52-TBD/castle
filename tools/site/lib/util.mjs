@@ -34,7 +34,7 @@ export function slugger() {
 export const stripTags = (html) =>
   html.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 
-// Plain text from a Markdown fragment (for descriptions and llm.txt).
+// Plain text from a Markdown fragment (for descriptions and llms.txt).
 export const mdText = (md) =>
   md
     .replace(/`([^`]*)`/g, '$1')

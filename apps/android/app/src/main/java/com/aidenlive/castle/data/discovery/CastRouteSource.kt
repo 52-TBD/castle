@@ -38,7 +38,7 @@ class CastRouteSource(context: Context) {
         val known = HashMap<String, Identity>()
 
         fun report(route: MediaRouter.RouteInfo) {
-            if (route.isDefaultOrBluetooth || !route.matchesSelector(selector)) return
+            if (route.isDefault || route.isBluetooth || !route.matchesSelector(selector)) return
             val device = CastDevice.getFromBundle(route.extras) ?: return
             val group = device.hasCapability(CastDevice.CAPABILITY_MULTIZONE_GROUP)
             val host = if (group) null else device.inetAddress?.hostAddress

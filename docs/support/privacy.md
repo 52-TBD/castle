@@ -55,4 +55,4 @@ Changes to this policy are recorded in the [changelog](../../CHANGELOG.md).
 
 ## Contact
 
-Ask questions on [GitHub issues](https://github.com/aidenlive/Castle/issues). Report security problems through the [security policy](../../SECURITY.md).
+Ask questions on [GitHub issues](https://github.com/stationapps/castle/issues). Report security problems through the [security policy](../../SECURITY.md).

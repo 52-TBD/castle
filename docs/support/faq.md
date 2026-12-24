@@ -60,8 +60,8 @@ No. Castle collects nothing and has no server. The [privacy policy](privacy.md) 
 
 ## Is Castle open source?
 
-The source is public at [github.com/aidenlive/Castle](https://github.com/aidenlive/Castle). No licence has been chosen yet, so all rights are reserved for now; see the [terms](terms.md).
+The source is public at [github.com/stationapps/castle](https://github.com/stationapps/castle). No licence has been chosen yet, so all rights are reserved for now; see the [terms](terms.md).
 
 ## How do I report a problem?
 
-Open an issue at [github.com/aidenlive/Castle/issues](https://github.com/aidenlive/Castle/issues). For a security problem, follow the [security policy](../../SECURITY.md) instead of opening a public issue.
+Open an issue at [github.com/stationapps/castle/issues](https://github.com/stationapps/castle/issues). For a security problem, follow the [security policy](../../SECURITY.md) instead of opening a public issue.
