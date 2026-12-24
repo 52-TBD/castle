@@ -36,6 +36,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Robolectric fetches its Android jars itself, outside Gradle's cache, and Maven Central
+      # sometimes refuses GitHub's shared runners. Keep them between runs.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('apps/android/gradle/libs.versions.toml', 'apps/android/app/build.gradle.kts') }}
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
